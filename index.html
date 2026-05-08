@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FreshFish - ताज़ी मछली आपके दरवाज़े तक</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ocean: #003566;
+      --wave: #0077b6;
+      --aqua: #00b4d8;
+      --foam: #90e0ef;
+      --sand: #ffd60a;
+      --cream: #f8f9fa;
+      --dark: #03071e;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background: var(--cream); color: var(--dark); overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 999;
+      background: rgba(0,53,102,0.96); backdrop-filter: blur(10px);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 3rem; box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--sand); letter-spacing: 1px; }
+    .logo span { color: var(--foam); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: #fff; text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.3s; }
+    .nav-links a:hover { color: var(--sand); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 25px; height: 2px; background: #fff; transition: 0.3s; }
+
+    /* HERO */
+    #home {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--ocean) 0%, var(--wave) 50%, var(--aqua) 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; text-align: center; padding: 6rem 2rem 3rem;
+    }
+    .waves {
+      position: absolute; bottom: 0; left: 0; width: 100%;
+    }
+    .wave-svg { display: block; }
+    .hero-content { position: relative; z-index: 2; max-width: 750px; }
+    .hero-badge {
+      display: inline-block; background: var(--sand); color: var(--ocean);
+      padding: 0.4rem 1.2rem; border-radius: 50px; font-size: 0.85rem;
+      font-weight: 600; margin-bottom: 1.5rem; letter-spacing: 1px;
+      animation: fadeDown 0.8s ease both;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      color: #fff; line-height: 1.1;
+      animation: fadeDown 1s ease 0.2s both;
+    }
+    .hero-title span { color: var(--sand); }
+    .hero-sub {
+      color: var(--foam); font-size: 1.15rem; margin: 1.5rem 0 2.5rem;
+      animation: fadeDown 1s ease 0.4s both;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeDown 1s ease 0.6s both; }
+    .btn-primary {
+      background: var(--sand); color: var(--ocean); padding: 0.85rem 2.2rem;
+      border-radius: 50px; font-weight: 700; font-size: 1rem; text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(255,214,10,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(255,214,10,0.5); }
+    .btn-outline {
+      border: 2px solid #fff; color: #fff; padding: 0.85rem 2.2rem;
+      border-radius: 50px; font-weight: 600; font-size: 1rem; text-decoration: none;
+      transition: background 0.3s, color 0.3s;
+    }
+    .btn-outline:hover { background: #fff; color: var(--ocean); }
+    .fish-emoji { font-size: 5rem; margin-bottom: 1rem; animation: swim 3s ease-in-out infinite; display: block; }
+    @keyframes swim { 0%,100%{transform:translateX(0)} 50%{transform:translateX(15px)} }
+
+    /* FEATURES STRIP */
+    .features-strip {
+      background: var(--ocean); color: #fff;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 2rem;
+      padding: 1.5rem 2rem;
+    }
+    .feature-item { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; }
+    .feature-item .icon { font-size: 1.4rem; }
+
+    /* PRODUCTS */
+    .section { padding: 5rem 2rem; max-width: 1100px; margin: auto; }
+    .section-title {
+      font-family: 'Playfair Display', serif; font-size: 2.5rem;
+      text-align: center; color: var(--ocean); margin-bottom: 0.5rem;
+    }
+    .section-sub { text-align: center; color: #666; margin-bottom: 3rem; font-size: 1rem; }
+    .divider { width: 60px; height: 4px; background: var(--sand); margin: 0.8rem auto 1rem; border-radius: 2px; }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; }
+    .product-card {
+      background: #fff; border-radius: 20px; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,53,102,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .product-card:hover { transform: translateY(-8px); box-shadow: 0 12px 35px rgba(0,53,102,0.2); }
+    .product-img {
+      background: linear-gradient(135deg, var(--ocean), var(--aqua));
+      height: 160px; display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+    }
+    .product-info { padding: 1.5rem; }
+    .product-name { font-weight: 700; font-size: 1.1rem; color: var(--ocean); }
+    .product-desc { font-size: 0.85rem; color: #777; margin: 0.4rem 0 1rem; }
+    .product-price { font-size: 1.3rem; font-weight: 700; color: var(--wave); }
+    .product-price span { font-size: 0.8rem; color: #999; font-weight: 400; }
+
+    /* ABOUT */
+    #about { background: linear-gradient(135deg, #e8f4fd, #f0faff); padding: 5rem 2rem; }
+    .about-inner { max-width: 1100px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-visual {
+      background: linear-gradient(135deg, var(--ocean), var(--aqua));
+      border-radius: 30px; height: 380px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8rem; box-shadow: 0 20px 50px rgba(0,53,102,0.3);
+      position: relative; overflow: hidden;
+    }
+    .about-visual::before {
+      content: ''; position: absolute; top: -30%; right: -20%;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+    .about-text h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--ocean); margin-bottom: 1rem; }
+    .about-text p { color: #555; line-height: 1.8; margin-bottom: 1rem; }
+    .about-stats { display: flex; gap: 2rem; margin-top: 1.5rem; flex-wrap: wrap; }
+    .stat { text-align: center; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--wave); font-weight: 900; }
+    .stat-label { font-size: 0.8rem; color: #666; }
+
+    /* CONTACT */
+    #contact { padding: 5rem 2rem; background: #fff; }
+    .contact-inner { max-width: 900px; margin: auto; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2rem; }
+    .contact-info h3 { font-size: 1.4rem; color: var(--ocean); margin-bottom: 1.5rem; font-weight: 600; }
+    .contact-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+    .contact-icon {
+      width: 45px; height: 45px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--ocean), var(--aqua));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .contact-detail h4 { font-weight: 600; color: var(--ocean); margin-bottom: 0.2rem; }
+    .contact-detail p, .contact-detail a { color: #666; font-size: 0.95rem; text-decoration: none; }
+    .contact-detail a:hover { color: var(--wave); }
+    .contact-form { background: linear-gradient(135deg, var(--ocean), var(--wave)); padding: 2rem; border-radius: 20px; }
+    .contact-form h3 { color: #fff; font-size: 1.3rem; margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 0.8rem 1rem; border: none; border-radius: 10px;
+      font-family: 'Poppins', sans-serif; font-size: 0.9rem; background: rgba(255,255,255,0.15);
+      color: #fff; outline: none;
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.6); }
+    .form-group textarea { height: 100px; resize: vertical; }
+    .submit-btn {
+      width: 100%; padding: 0.85rem; background: var(--sand); color: var(--ocean);
+      border: none; border-radius: 10px; font-weight: 700; font-size: 1rem;
+      cursor: pointer; transition: transform 0.2s;
+    }
+    .submit-btn:hover { transform: translateY(-2px); }
+
+    /* PRIVACY */
+    #privacy { padding: 5rem 2rem; background: #f8f9fa; }
+    .privacy-inner { max-width: 800px; margin: auto; }
+    .privacy-box {
+      background: #fff; border-radius: 20px; padding: 3rem;
+      box-shadow: 0 4px 20px rgba(0,53,102,0.08);
+      text-align: center;
+    }
+    .privacy-icon { font-size: 4rem; margin-bottom: 1rem; }
+    .privacy-box h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--ocean); margin-bottom: 1rem; }
+    .privacy-box p { color: #888; line-height: 1.8; font-size: 0.95rem; }
+    .coming-soon-badge {
+      display: inline-block; background: linear-gradient(135deg, var(--aqua), var(--wave));
+      color: #fff; padding: 0.4rem 1.5rem; border-radius: 50px; font-size: 0.8rem;
+      font-weight: 600; margin-bottom: 1.5rem; letter-spacing: 1px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--ocean); color: rgba(255,255,255,0.7);
+      text-align: center; padding: 2rem;
+    }
+    footer .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--sand); margin-bottom: 0.5rem; }
+    footer p { font-size: 0.85rem; }
+
+    /* ANIMATIONS */
+    @keyframes fadeDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: var(--ocean); padding: 1.5rem; gap: 1rem; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .about-inner { grid-template-columns: 1fr; }
+      .about-visual { height: 220px; font-size: 5rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .section { padding: 3rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<!-- NAV -->
+<nav>
+  <div class="logo">🐟 Fresh<span>Fish</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="aboutus.html">About Us</a></li>
+    <li><a href="contactus.html">Contact</a></li>
+    <li><a href="privacypolicy.html">Privacy Policy</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-content">
+    <span class="fish-emoji">🐠</span>
+    <div class="hero-badge">🌊 100% ताज़ी मछली • रोज़ाना</div>
+    <h1 class="hero-title">ताज़ी <span>मछली</span> अब घर बैठे मंगाएं</h1>
+    <p class="hero-sub">समुद्र से सीधे आपकी रसोई तक — ताज़ी, स्वच्छ और किफायती दामों पर</p>
+    <div class="hero-btns">
+      <a href="contactus.html" class="btn-primary">अभी ऑर्डर करें</a>
+      <a href="aboutus.html" class="btn-outline">और जानें</a>
+    </div>
+  </div>
+  <div class="waves">
+    <svg class="wave-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120">
+      <path fill="#f8f9fa" fill-opacity="1" d="M0,64L48,58.7C96,53,192,43,288,48C384,53,480,75,576,80C672,85,768,75,864,64C960,53,1056,43,1152,48C1248,53,1344,75,1392,85.3L1440,96L1440,120L0,120Z"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- FEATURES STRIP -->
+<div class="features-strip">
+  <div class="feature-item"><span class="icon">🚚</span> तेज़ होम डिलीवरी</div>
+  <div class="feature-item"><span class="icon">✅</span> 100% ताज़ा माल</div>
+  <div class="feature-item"><span class="icon">💰</span> सस्ते दाम</div>
+  <div class="feature-item"><span class="icon">🧊</span> बर्फ में पैक</div>
+  <div class="feature-item"><span class="icon">📞</span> 24/7 सपोर्ट</div>
+</div>
+
+
+<!-- PRODUCTS -->
+<div class="section">
+  <h2 class="section-title">हमारी मछलियाँ</h2>
+  <div class="divider"></div>
+  <p class="section-sub">हर दिन ताज़ी आने वाली मछलियाँ — आपकी पसंद के अनुसार</p>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img">🐟</div>
+      <div class="product-info">
+        <div class="product-name">रोहू मछली</div>
+        <div class="product-desc">ताज़ी नदी की रोहू — बेस्ट करी के लिए</div>
+        <div class="product-price">₹180 <span>/ kg</span></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🐠</div>
+      <div class="product-info">
+        <div class="product-name">कतला मछली</div>
+        <div class="product-desc">मोटी और रसीली — घर की दावत के लिए परफेक्ट</div>
+        <div class="product-price">₹200 <span>/ kg</span></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🦐</div>
+      <div class="product-info">
+        <div class="product-name">झींगा (Prawn)</div>
+        <div class="product-desc">ताज़े झींगे — फ्राई और करी दोनों में लाज़वाब</div>
+        <div class="product-price">₹350 <span>/ kg</span></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🐡</div>
+      <div class="product-info">
+        <div class="product-name">सिंघी / मागुर</div>
+        <div class="product-desc">सेहत के लिए बेस्ट — देसी स्वाद</div>
+        <div class="product-price">₹280 <span>/ kg</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🐟 FreshFish</div>
+  <p>© 2025 FreshFish. All rights reserved. | arenavi848@gmail.com | 9760203435</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  function sendWhatsApp() {
+    const name = document.querySelector('input[placeholder="आपका नाम"]').value;
+    const phone = document.querySelector('input[placeholder="फ़ोन नंबर"]').value;
+    const fish = document.querySelector('input[placeholder="आप कौन सी मछली चाहते हैं?"]').value;
+    const msg = document.querySelector('textarea').value;
+    const text = `नमस्ते! मैं FreshFish से ऑर्डर करना चाहता/चाहती हूँ।\n\nनाम: ${name}\nफ़ोन: ${phone}\nमछली: ${fish}\nजानकारी: ${msg}`;
+    window.open(`https://wa.me/919760203435?text=${encodeURIComponent(text)}`);
+  }
+</script>
+
+</body>
+</html>
